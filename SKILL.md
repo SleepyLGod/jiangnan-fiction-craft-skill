@@ -5,7 +5,7 @@ description: "基于《此间的少年》《龙族》《九州·缥缈录》《�
 
 # jiangnan-fiction-craft
 
-版本0.20.1（2026-12-12）。修正《龙族Ⅲ下》的章节对应、事件顺序、因果与人物关系，补充原文定位，同步三册索引。另修正《天之炽Ⅱ》ch189和S3对夜班旧事的概括。覆盖范围和逐卷定位见[书目索引](references/books/index.md)。
+版本0.20.2（2026-12-12）。新增[《家庭晚宴》整场细读](references/techniques/scene-longzu-03c-family-dinner.md)，分析人物的动作、对白和叙述节奏怎样写出路明非从失落到短暂安心的变化。覆盖范围和逐卷定位见[书目索引](references/books/index.md)。
 
 ## 使用方式
 
