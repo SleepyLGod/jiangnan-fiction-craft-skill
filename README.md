@@ -2,7 +2,7 @@
 
 以江南 17 册小说精读证据为样本池的中文小说审稿、局部改稿与写法对照参考库。默认聚焦结构机制与编辑分寸（零风格染色），在用户明确要求时支持按需开启江南三轨语感风味（此间／龙族／九州）；不冒充作者本人。
 
-**0.21.1** 补充《九州·缥缈录》和《天之炽Ⅰ》中情感展开、人物声线与比喻参与叙事的细读，修正棋友逃脱和冰河辨血的两处旧概括。详见[更新记录](references/maintenance/history.md#0211-情感展开人物声线与比喻细读)。
+**0.21.2** 更新轨 3《九州／天之炽》的语感说明和细读链接，重写两篇原创示范，调整四处推荐选段中的三处。详见[更新记录](references/maintenance/history.md#0212-轨-3-语感说明原创示范与推荐选段)。
 
 已纳入《此间的少年》及后记、《龙族》六册、《九州·缥缈录》六册及《天之炽》两册，共189份章节分析、原89例细读、S1–S5五组句段分析、一条卷内关系线、[一段战役多线回读](references/techniques/multi-line-piaomiao-03.md)及[一个整卷结构个案](references/techniques/whole-volume-piaomiao-03.md)。另新增《上海堡垒》《九州·商博良Ⅰ》全文文字阅读后的精选细读，未增加章节分析编号，也不把重复证据计为新方法。逐卷范围、版本限制与来源见[书目索引](references/books/index.md)。
 
@@ -57,11 +57,11 @@ LICENSES/                 CC BY 4.0、MIT 完整条款
 
 ## 安装与验证（Codex）
 
-先支持 Codex 的项目内安装。以下命令安装固定标签 **v0.21.0**。准备 Git，在你写作项目的根目录打开终端，运行：
+先支持 Codex 的项目内安装。以下命令安装固定标签 **v0.21.2**。准备 Git，在你写作项目的根目录打开终端，运行：
 
 ```sh
 mkdir -p .agents/skills
-git clone --branch v0.21.0 --depth 1 https://github.com/SleepyLGod/jiangnan-fiction-craft-skill.git .agents/skills/jiangnan-fiction-craft
+git clone --branch v0.21.2 --depth 1 https://github.com/SleepyLGod/jiangnan-fiction-craft-skill.git .agents/skills/jiangnan-fiction-craft
 ```
 
 这会安装完整仓库及配套材料，保留相对路径。固定版本的克隆会提示处于 detached HEAD，这是按标签安装的正常状态；不要只复制 `SKILL.md`。若目标目录已存在，先确认其版本及有无自己的改动，不覆盖它。
