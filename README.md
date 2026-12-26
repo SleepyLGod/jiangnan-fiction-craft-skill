@@ -1,8 +1,8 @@
 # jiangnan-fiction-craft
 
-以江南小说精读证据为依据的中文小说写作参考库，支持查例、比较写法与适用条件，以及按需构思、续写和修改。
+以江南 17 册小说精读证据为样本池的中文小说审稿、局部改稿与写法对照参考库。默认聚焦结构机制与编辑分寸（零风格染色），在用户明确要求时支持按需开启江南三轨语感风味（此间／龙族／九州）；不冒充作者本人。
 
-**0.20.2** 新增《龙族Ⅲ下》[《家庭晚宴》整场细读](references/techniques/scene-longzu-03c-family-dinner.md)，从结账写到走廊送别。ch86、语言专题 L2 与 L4、人物专题 C3 增加对读链接。详见[更新记录](references/maintenance/history.md#0202-家庭晚宴整场细读)。
+**0.21.0** 重构薄入口与 1 跳扁平问题路由（先审原稿、限额查库、禁搬原例意象），保留 `#choice-care` 细读比较，并新增默认关闭的[可选三轨语感开关](references/techniques/style-registers.md)。详见[更新记录](references/maintenance/history.md#0210-入口精简扁平路由与可选三轨语感开关)。
 
 已纳入《此间的少年》及后记、《龙族》六册、《九州·缥缈录》六册及《天之炽》两册，共189份章节分析、原89例细读、S1–S5五组句段分析、一条卷内关系线、[一段战役多线回读](references/techniques/multi-line-piaomiao-03.md)及[一个整卷结构个案](references/techniques/whole-volume-piaomiao-03.md)。另新增《上海堡垒》《九州·商博良Ⅰ》全文文字阅读后的精选细读，未增加章节分析编号，也不把重复证据计为新方法。逐卷范围、版本限制与来源见[书目索引](references/books/index.md)。
 
@@ -11,9 +11,10 @@
 | 用途 | 入口 |
 |---|---|
 | 让代理按当前任务使用本skill、交付前回看 | [SKILL.md](SKILL.md) |
-| 按写作问题查例、找现稿的问题 | [cheatsheet.md](cheatsheet.md) |
-| 比较相近写法和适用条件 | [patterns.md](patterns.md#comparisons) |
+| 按写作问题 1 跳直达细读、看六组高频取舍速览 | [cheatsheet.md](cheatsheet.md) |
+| 深入比较相近写法、查看完整选例与九组方法索引 | [patterns.md](patterns.md#comparisons) |
 | 直接按语言、句段、描写、人物或情节查找 | [SKILL中的专题入口](SKILL.md#按需读取) |
+| **【显式开关】**用户明确要求江南味／此间／龙族／九州语感 | [style-registers.md](references/techniques/style-registers.md)（支持本地可选自备样本 `local/style-excerpts.md`） |
 | 按书查章节和证据 | [书目索引](references/books/index.md) |
 | 理解术语 | [glossary.md](glossary.md) |
 | 继续合入新书、核对来源或查看更新记录 | [来源与维护](references/maintenance/update.md) |
@@ -24,6 +25,8 @@
 
 > 使用 jiangnan-fiction-craft 评审这章小说。先找影响阅读最大的一至三个问题，再给局部修改稿；保留人物设定、既定视角和事实边界。
 
+> 使用 jiangnan-fiction-craft，开启《龙族》风格轨（冷热急转＋现代电影感浪漫），按以下设定写一段 700 字场景；不借用原著人物或设定。
+
 阅读材料按问题加载，不需要每次通读全部书目，也不把分析表或检查清单写进小说。
 
 第一次使用可看[完整编辑示例](references/maintenance/usage-example.md)：从一段原创告别原稿出发，查两条材料，解释取舍，再给局部修改和未解决部分。这是AI 编写的演示，不是效果测评。
@@ -33,13 +36,13 @@
 ## 目录
 
 ```text
-SKILL.md                  任务、交付方式、核心判断与专题入口
-cheatsheet.md             按写作问题查找、修改取舍与交付说明
-patterns.md               六组写法比较、九组原方法与证据入口
+SKILL.md                  定位、四条执行纪律、按需直达入口与显式风格开关
+cheatsheet.md             1 跳扁平问题路由、六组高频取舍速览与交付自检
+patterns.md               六组写法比较、九组原方法与全量证据索引
 glossary.md               术语
 chapters/                 189份章节分析；原文件名和编号保留
 references/
-  techniques/             语言、句段、描写、人物、情节、跨章与跨书分析
+  techniques/             语言、句段、描写、人物、情节、跨章、跨书分析与可选三轨语感开关
   books/                  书目总索引、逐卷索引及逐卷局部细读
   maintenance/            来源规则、安装验证、使用示例、更新记录及项目调研
 sources/                  17份来源清单及《龙族》逐册状态
@@ -54,11 +57,11 @@ LICENSES/                 CC BY 4.0、MIT 完整条款
 
 ## 安装与验证（Codex）
 
-先支持 Codex 的项目内安装。以下命令安装固定版本 **v0.20.0**，不含 0.20.1 的勘误和 0.20.2 的整场细读。准备 Git，在你写作项目的根目录打开终端，运行：
+先支持 Codex 的项目内安装。以下命令安装固定标签 **v0.21.0**。准备 Git，在你写作项目的根目录打开终端，运行：
 
 ```sh
 mkdir -p .agents/skills
-git clone --branch v0.20.0 --depth 1 https://github.com/SleepyLGod/jiangnan-fiction-craft-skill.git .agents/skills/jiangnan-fiction-craft
+git clone --branch v0.21.0 --depth 1 https://github.com/SleepyLGod/jiangnan-fiction-craft-skill.git .agents/skills/jiangnan-fiction-craft
 ```
 
 这会安装完整仓库及配套材料，保留相对路径。固定版本的克隆会提示处于 detached HEAD，这是按标签安装的正常状态；不要只复制 `SKILL.md`。若目标目录已存在，先确认其版本及有无自己的改动，不覆盖它。
