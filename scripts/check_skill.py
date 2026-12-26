@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Copyright (c) 2026 SleepyLGod and contributors
 """Check local navigation, source bounds, and the distributable skill files."""
 
@@ -17,9 +17,10 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+CODE_LICENSE_FILE = Path("LICENSES/MITNC-1.0.txt")
 LICENSE_FILES = {
     Path("LICENSE"), Path("NOTICE"),
-    Path("LICENSES/CC-BY-4.0.txt"), Path("LICENSES/MIT.txt"),
+    Path("LICENSES/CC-BY-4.0.txt"), CODE_LICENSE_FILE,
 }
 REPOSITORY_FILES = {
     Path(".github/workflows/check.yml"),
@@ -170,7 +171,17 @@ def check() -> dict[str, int]:
         if relative not in LICENSE_FILES | REPOSITORY_FILES and not (allowed_location and allowed_extension):
             errors.append(f"unexpected packaged file: {relative}")
             continue
-        if re.search(r"(?:/Users/|/private/|/tmp/|file://)", path.read_text(encoding="utf-8")):
+        text = path.read_text(encoding="utf-8")
+        if (
+            relative == CODE_LICENSE_FILE
+            or (relative.parts[0] == "scripts" and path.suffix == ".py")
+            or relative.parent == Path(".github/workflows")
+        ):
+            expected = f"SPDX-License-Identifier: LicenseRef-{CODE_LICENSE_FILE.stem}"
+            identifiers = re.findall(r"^(?:# )?(SPDX-License-Identifier:.*)$", text, re.MULTILINE)
+            if identifiers != [expected]:
+                errors.append(f"expected {expected} in {relative}")
+        if re.search(r"(?:/Users/|/private/|/tmp/|file://)", text):
             if relative != Path("scripts/check_skill.py"):
                 errors.append(f"machine-specific path in {relative}")
 
@@ -199,7 +210,7 @@ def main() -> int:
         print(f"Skill check failed:\n{exc}", file=sys.stderr)
         return 1
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    print("Structure and license-file presence verified; original text and writing quality were not tested.")
+    print("Structure, license files and code license headers verified. Original text and writing quality were not tested.")
     return 0
 
 

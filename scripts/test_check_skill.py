@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Copyright (c) 2026 SleepyLGod and contributors
 """Regression checks for package discovery, licensing, and workflow scope."""
 from __future__ import annotations
@@ -48,10 +48,29 @@ class PackageDiscoveryTests(unittest.TestCase):
 
     def test_missing_license_text_is_reported(self) -> None:
         files = check_skill.distribution_files(check_skill.ROOT)
-        missing = check_skill.ROOT / 'LICENSES' / 'MIT.txt'
+        missing = check_skill.ROOT / 'LICENSES' / 'MITNC-1.0.txt'
         with patch.object(check_skill, 'distribution_files', return_value=[p for p in files if p != missing]):
-            with self.assertRaisesRegex(ValueError, 'missing license file: LICENSES/MIT.txt'):
+            with self.assertRaisesRegex(ValueError, r'missing license file: LICENSES/MITNC-1\.0\.txt'):
                 check_skill.check()
+
+    def test_wrong_license_identifier_is_rejected(self) -> None:
+        read_text = Path.read_text
+        targets = (
+            'LICENSES/MITNC-1.0.txt', 'scripts/check_skill.py',
+            'scripts/test_check_skill.py', '.github/workflows/check.yml',
+        )
+
+        def wrong_header(path: Path, *, encoding: str) -> str:
+            text = read_text(path, encoding=encoding)
+            if path.relative_to(check_skill.ROOT).as_posix() in targets:
+                return text.replace('LicenseRef-MITNC-1.0', 'LicenseRef-Unexpected', 1)
+            return text
+
+        with patch.object(Path, 'read_text', wrong_header):
+            with self.assertRaises(ValueError) as caught:
+                check_skill.check()
+        for target in targets:
+            self.assertIn(f'SPDX-License-Identifier: LicenseRef-MITNC-1.0 in {target}', str(caught.exception))
 
     def test_unlisted_license_directory_file_is_rejected(self) -> None:
         files = check_skill.distribution_files(check_skill.ROOT)

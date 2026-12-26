@@ -19,15 +19,19 @@ references/、sources/ 中归贡献者所有的可许可部分，以及本许可
 https://github.com/SleepyLGod/jiangnan-fiction-craft-skill 。这只是可用的署名示例，
 不增加 CC BY 4.0 以外的条件，也不表示项目或原作作者认可某项使用。
 
-## 脚本、测试与自动检查配置：MIT
+## 脚本、测试与自动检查配置（MITNC-1.0）
 
-scripts/ 下的脚本、回归测试，以及 .github/workflows/ 下的自动检查配置，
-采用 MIT License，不适用上面的 CC BY 4.0。
-完整条款及版权声明见 [LICENSES/MIT.txt](LICENSES/MIT.txt)。
+自 v0.21.3 起，scripts/ 下的项目脚本、回归测试和 .github/workflows/ 下的
+自动检查配置采用 MITNC-1.0（No Claude），SPDX 标识为 LicenseRef-MITNC-1.0。
+第 2 条排除 Anthropic, PBC 及该条界定的其他主体。复制时须按第 1 条保留
+版权声明、许可声明和第 2 条。再分发、再许可及衍生作品仍受第 2 条约束。
+
+完整条款及版权声明见 [LICENSES/MITNC-1.0.txt](LICENSES/MITNC-1.0.txt)。
+以上限制不适用于按 CC BY 4.0 授权的文字。此前发布的版本沿用各自随附的许可。
 
 ## 第三方材料与标准许可文本
 
-小说引文及其他第三方受保护材料不在本项目的 CC BY 4.0 或 MIT 授权范围内；
+小说引文及其他第三方受保护材料不在本项目的 CC BY 4.0 或 MITNC-1.0 授权范围内；
 范围与来源见 [NOTICE](NOTICE)。只能许可贡献者有权授权的部分，不能通过本仓库
 的许可转授原著或其他项目的权利。
 
