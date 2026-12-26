@@ -124,6 +124,6 @@ GitHub Actions 在提交到 `main`、提交 PR 或手动触发时运行同样两
 
 检查相对链接与章节锚点、书目可达性、来源定位边界、分析编号与清单对应、打包范围及许可文件是否齐全。脚本、测试、自动检查配置与脚本许可全文中的 SPDX 标识应统一为 `LicenseRef-MITNC-1.0`。检查不认证每处第三方引用的合法性，也不代替回读原文或实际写作比较。
 
-文件范围遵循当前`.gitignore`中的文件名通配和目录排除，保留未提交的新分析；检查不依赖Git。若新增当前匹配器不支持的忽略语法，脚本会明确报错。发布文档不能链接到被排除的本地材料。
+检查器按 `.gitignore` 中的文件名通配和目录规则筛选文件，保留未提交的新分析，不依赖 Git。`/books/` 只排除仓库根目录的本地书源，`references/books/` 仍参与检查。若新增当前匹配器不支持的忽略语法，脚本会明确报错。发布文档不能链接到被排除的本地材料。
 
 继续阅读新书或补充方法时，沿用[来源与维护](references/maintenance/update.md)中的证据约束，保留已有分析。文本提取使用[book-to-skill](https://github.com/virgiliojr94/book-to-skill)；其他项目调研保留在[独立备忘](references/maintenance/related-skills.md)。

@@ -51,22 +51,28 @@ def heading_ids(text: str) -> set[str]:
 
 
 def distribution_files(root: Path) -> list[Path]:
-    """Skip Git metadata and local material using basename-only ignore rules."""
+    """Apply basename patterns and literal root-directory exclusions."""
     patterns = [
         line.strip() for line in (root / ".gitignore").read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.lstrip().startswith("#")
     ]
-    # Fail explicitly if maintenance introduces syntax this portable matcher cannot handle.
+    # A rule like /books/ must not hide references/books/.
+    root_directories: set[str] = set()
     for pattern in patterns:
+        if re.fullmatch(r"/[\w.-]+/", pattern):
+            root_directories.add(pattern[1:-1])
+            continue
         if (
             pattern.startswith("!") or "/" in pattern.rstrip("/")
             or "\\" in pattern or "**" in pattern
         ):
             raise ValueError(f"unsupported .gitignore rule: {pattern}")
     file_patterns = [pattern for pattern in patterns if not pattern.endswith("/")]
-    directory_patterns = [pattern.rstrip("/") for pattern in patterns]
+    directory_patterns = [p.rstrip("/") for p in patterns if not p.startswith("/")]
     files: list[Path] = []
     for directory, subdirs, names in os.walk(root):
+        if Path(directory) == root:
+            subdirs[:] = [name for name in subdirs if name not in root_directories]
         subdirs[:] = [
             name for name in subdirs
             if name != ".git" and not any(fnmatchcase(name, pattern) for pattern in directory_patterns)

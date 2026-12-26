@@ -18,6 +18,23 @@ class PackageDiscoveryTests(unittest.TestCase):
         files = check_skill.distribution_files(check_skill.ROOT)
         self.assertFalse(any('.git' in path.relative_to(check_skill.ROOT).parts for path in files))
 
+    def test_root_books_rule_keeps_nested_book_references(self) -> None:
+        def walk_books(root: Path) -> Iterator[tuple[str, list[str], list[str]]]:
+            subdirs = ['books', 'references']
+            yield str(root), subdirs, []
+            if 'books' in subdirs:
+                yield str(root / 'books'), [], ['private.md']
+            nested = ['books']
+            yield str(root / 'references'), nested, []
+            if 'books' in nested:
+                yield str(root / 'references/books'), [], ['index.md']
+
+        with patch.object(check_skill.os, 'walk', walk_books):
+            self.assertEqual(
+                check_skill.distribution_files(check_skill.ROOT),
+                [check_skill.ROOT / 'references/books/index.md'],
+            )
+
     def test_git_metadata_file_keeps_full_check_unchanged(self) -> None:
         expected = check_skill.check()
         real_walk = check_skill.os.walk
