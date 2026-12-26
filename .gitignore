@@ -12,6 +12,7 @@ full-reading-*.json
 input-manifest.json
 
 # Books and packed source copies
+/books/
 *.epub
 *.pdf
 *.mobi
